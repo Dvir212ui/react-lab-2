@@ -1,9 +1,7 @@
 export const getDirectorLine = movie => `Director:${movie.director.name}`;//added .name to the path
 
 export const getShortMovies = movies =>
-  movies.filter(movie => {
-    movie.duration < 100;
-  });
+  movies.filter(movie => movie.duration < 100);//deleted the {} here, could also return with {}
 
 export const findByTitle = (movies, title) =>
   movies.filter(movie => movie.title === title);
