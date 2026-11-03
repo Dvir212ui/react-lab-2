@@ -13,11 +13,10 @@ export const getOscarsLine = movie => `Oscars: ${movie.awards?.oscars ?? 0}`;//a
 export const sortByYear = movies => [...movies].sort((a, b) => a.year - b.year);//added a copy to be sorted instead of the original array
 
 
-export const markAsWatched = (movies, id) => {
-  const movie = movies.find(movie => movie.id === id);
-  movie.watched = true;
-  return movies;
-};
+export const markAsWatched = (movies, id) =>
+  movies.map(movie => movie.id === id ? { ...movie, watched: true } : movie);//Returns a new array with an updated copy of the target movie without changing the original data
+
+
 
 export const renameActor = (movie, index, newName) => {
   const copy = { ...movie };
