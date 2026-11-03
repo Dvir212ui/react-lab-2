@@ -10,7 +10,8 @@ export const findByTitle = (movies, title) =>
 export const getOscarsLine = movie => `Oscars: ${movie.awards?.oscars ?? 0}`;//added ? to check for awards and ?? for default return value
 
 
-export const sortByYear = movies => movies.sort((a, b) => a.year - b.year);
+export const sortByYear = movies => [...movies].sort((a, b) => a.year - b.year);//added a copy to be sorted instead of the original array
+
 
 export const markAsWatched = (movies, id) => {
   const movie = movies.find(movie => movie.id === id);
