@@ -4,7 +4,8 @@ export const getShortMovies = movies =>
   movies.filter(movie => movie.duration < 100);//deleted the {} here, could also return with {}
 
 export const findByTitle = (movies, title) =>
-  movies.filter(movie => movie.title === title);
+  movies.find(movie => movie.title === title);//changed from movies.filter to movies.find
+
 
 export const getOscarsLine = movie => `Oscars:${movie.awards.oscars}`;
 
