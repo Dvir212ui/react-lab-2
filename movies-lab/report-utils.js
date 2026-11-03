@@ -7,7 +7,8 @@ export const findByTitle = (movies, title) =>
   movies.find(movie => movie.title === title);//changed from movies.filter to movies.find
 
 
-export const getOscarsLine = movie => `Oscars:${movie.awards.oscars}`;
+export const getOscarsLine = movie => `Oscars: ${movie.awards?.oscars ?? 0}`;//added ? to check for awards and ?? for default return value
+
 
 export const sortByYear = movies => movies.sort((a, b) => a.year - b.year);
 
